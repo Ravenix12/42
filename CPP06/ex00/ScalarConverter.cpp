@@ -6,7 +6,7 @@
 /*   By: smariapp <smariapp@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/22 21:58:05 by smariapp          #+#    #+#             */
-/*   Updated: 2026/11/21 17:48:38 by smariapp         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:11:20 by smariapp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,22 +47,15 @@ int isChar(std::string const &literal)
 int isInt(std::string const &literal)
 {
 	size_t i = 0;
-	long num = 0;
-	int sign = 0;
 	size_t ssize = literal.size();
-	if (literal[0] == '-' || literal[0] == '+')
-	{
-		sign = 1;
-		i++;
-	}
-	if (ssize - sign > 10 || i == ssize)
+	if (ssize == 0)
 		return 0;
+	if (literal[0] == '-' || literal[0] == '+')
+		i++;
 	while (i < ssize)
 	{
-		if ((!sign && (num > 2147483647)) || (sign && (num > 2147483648)) || (!isDigit(&(literal[i]))))
+		if (!isDigit(&(literal[i])))
 			return 0;
-		if (isDigit(&(literal[i])))
-			num = num * 10 + literal[i] - '0';
 		i++;
 	}
 	return 1;
@@ -72,14 +65,10 @@ int isFloat (std::string const &literal)
 {
 	size_t i = 0;
 	size_t digits = 0;
-	int sign = 0;
 	int point = 0;
 	size_t ssize = literal.size();
 	if (literal[0] == '-' || literal[0] == '+')
-	{
-		sign = 1;
 		i++;
-	}
 	if (ssize < 2 || literal[ssize - 1] != 'f')
 		return 0;
 	for (; i < ssize - 1; i++)
@@ -97,22 +86,17 @@ int isFloat (std::string const &literal)
 	}
 	if (!point || digits == 0)
 		return false;
-	double v = std::strtod(literal.c_str(), NULL);
-	return v >= -FLT_MAX && v <= FLT_MAX;
+	return true;
 }
 
 int isDouble (std::string const &literal)
 {
 	size_t i = 0;
 	size_t digits = 0;
-	int sign = 0;
 	int point = 0;
 	size_t ssize = literal.size();
 	if (literal[0] == '-' || literal[0] == '+')
-	{
-		sign = 1;
 		i++;
-	}
 	if (ssize < 2)
 		return 0;
 	for (; i < ssize; i++)
@@ -130,8 +114,7 @@ int isDouble (std::string const &literal)
 	}
 	if (!point || digits == 0)
 		return false;
-	double v = std::strtod(literal.c_str(), NULL);
-	return v >= -DBL_MAX && v <= DBL_MAX;
+	return true;
 }
 
 void special(std::string const &literal)
@@ -178,20 +161,25 @@ static void printAll(double d, std::string const &str)
 	std::cout << std::endl;
 
 	// float and double
-	int dotPos = (int)str.find('.');
-	int precision;
-    if (dotPos == (int)std::string::npos || dotPos == (int)str.length())
-        precision = 1;
-	else 
-		precision = std::min((int)str.length() - dotPos - 1 , 6);
-	std::cout << std::fixed << std::setprecision(precision);
+	size_t end = str.size();
+	if (end > 0 && str[end - 1] == 'f')
+		end--;
+	size_t dotPos = (int)str.find('.');
+	size_t decimals = 1;
+    if (dotPos != std::string::npos && end > dotPos + 1)
+		decimals = static_cast<int>(end - dotPos - 1);
+	int fPrecision = (decimals < 6)  ? decimals : 6;
+	int dPrecision = (decimals < 15) ? decimals : 15;
+	std::cout << std::fixed;
 	std::cout << "float: ";
 	if (d < -FLT_MAX || d > FLT_MAX)
-		std::cout << "impossible";
+		std::cout << "impossible" << std::endl;
 	else
-		std::cout << static_cast<float>(d) << "f";
-	std::cout << std::endl;
-	std::cout << "double: " << d << std::endl;
+		std::cout << std::setprecision(fPrecision) << static_cast<float>(d) << "f" << std::endl;
+	if (d < -DBL_MAX || d > DBL_MAX)
+		std::cout << "double: impossible" << std::endl;
+	else	
+		std::cout << "double: " << std::setprecision(dPrecision) << d << std::endl;
 }
 
 void ScalarConverter::convert(std::string const &literal){
@@ -205,7 +193,14 @@ void ScalarConverter::convert(std::string const &literal){
 		d = static_cast<double>(static_cast<unsigned char>(c));
 	}
 	else if (isInt(literal) || isFloat(literal) || isDouble(literal))
+	{
 		d = std::strtod(literal.c_str(), NULL);
+		if (d > DBL_MAX || d < -DBL_MAX)
+		{
+			std::cout << "Invalid literal" << std::endl;
+			return;
+		}
+	}
 	else
 	{
 		std::cout << "Invalid literal" << std::endl;

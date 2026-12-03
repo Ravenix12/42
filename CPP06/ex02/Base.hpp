@@ -6,7 +6,7 @@
 /*   By: smariapp <smariapp@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:47:41 by smariapp          #+#    #+#             */
-/*   Updated: 2026/11/29 20:20:39 by smariapp         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:19:23 by smariapp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 #include <iostream>
 #include <cstdlib>
+#include <ctime>
 
 class Base{
 	public:
