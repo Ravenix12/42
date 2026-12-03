@@ -6,7 +6,7 @@
 /*   By: smariapp <smariapp@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:47:38 by smariapp          #+#    #+#             */
-/*   Updated: 2026/12/03 16:20:27 by smariapp         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:51:16 by smariapp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void identify(Base &p)
 	try
 	{
 		(void)dynamic_cast<A &>(p);
-		std::cout << "A is the identified type" << std::endl;
+		std::cout << "A" << std::endl;
 		return;
 	}
 	catch (std::exception &) {}
@@ -56,7 +56,7 @@ void identify(Base &p)
 	try
 	{
 		(void)dynamic_cast<B &>(p);
-		std::cout << "B is the identified type" << std::endl;
+		std::cout << "B" << std::endl;
 		return;
 	}
 	catch (std::exception &) {}
@@ -64,7 +64,7 @@ void identify(Base &p)
 	try
 	{
 		(void)dynamic_cast<C &>(p);
-		std::cout << "C is the identified type" << std::endl;
+		std::cout << "C" << std::endl;
 		return;
 	}
 	catch (std::exception &) {}

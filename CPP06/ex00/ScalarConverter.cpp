@@ -6,7 +6,7 @@
 /*   By: smariapp <smariapp@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/22 21:58:05 by smariapp          #+#    #+#             */
-/*   Updated: 2026/12/03 17:11:20 by smariapp         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:52:36 by smariapp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -193,14 +193,7 @@ void ScalarConverter::convert(std::string const &literal){
 		d = static_cast<double>(static_cast<unsigned char>(c));
 	}
 	else if (isInt(literal) || isFloat(literal) || isDouble(literal))
-	{
 		d = std::strtod(literal.c_str(), NULL);
-		if (d > DBL_MAX || d < -DBL_MAX)
-		{
-			std::cout << "Invalid literal" << std::endl;
-			return;
-		}
-	}
 	else
 	{
 		std::cout << "Invalid literal" << std::endl;
