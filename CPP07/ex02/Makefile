@@ -1,7 +1,7 @@
 NAME = arraaayyyy
 CC = c++
 FLAGS = -Wall -Wextra -Werror -std=c++98
-INC = Whatever.hpp
+INC = Array.hpp
 SRC = main.cpp
 OBJ = $(SRC:.cpp=.o)
 
