@@ -2,7 +2,10 @@
 #define ARRAY_HPP
 
 #include <cstddef>
+#include <cstdlib>
 #include <exception>
+#include <iostream>
+#include <string>
 
 template <typename T>
 class Array

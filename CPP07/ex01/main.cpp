@@ -17,6 +17,12 @@ void isItZero(const std::string &str)
 		std::cout << str[i] << " : " << ((str[i] == '0') ? "yes, it is a zero!" : "n0, it isn't a zer0") << std::endl;
 }
 
+template <typename T>
+void print(T const &x)
+{
+	std::cout << x << std::endl;
+}
+
 int main(void)
 {
 	int int_arr[] = {1, 2, 3};
@@ -34,5 +40,8 @@ int main(void)
 	const std::string const_str_arr[] = {"0", "1"};
 	::iter(new_str_arr, 3, isItZero);
 	::iter(const_str_arr, 2, isItZero);
+	std::cout << "---------------------" << std::endl;
+	std::string template_arr[] = {"000", "0a0", "!"};
+	::iter(template_arr, 3, print<std::string>);
 	return 0;
 }
